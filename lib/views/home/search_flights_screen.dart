@@ -12,12 +12,130 @@ class _SearchFlightsScreenState extends State<SearchFlightsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.more_horiz_outlined),
+          ),
+        ],
+        leading: Container(child: Icon(Icons.arrow_back_ios_new)),
+        automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
-        title: Row(
+        title: Container(
+          margin: EdgeInsets.symmetric(horizontal: 120),
+          child: Text("Search"),
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsetsGeometry.all(10),
+        child: Column(
           children: [
-            Container(child: Icon(Icons.arrow_back_ios_new)),
-            Text("Search"),
-            Container(child: Icon(Icons.more_horiz_outlined)),
+            //container
+            Container(
+              padding: EdgeInsets.all(16),
+              height: 170,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                color: const Color.fromRGBO(203, 231, 118, 1),
+                shape: BoxShape.rectangle,
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        children: [
+                          Text(
+                            "USA",
+                            style: TextStyle(
+                              fontSize: 27,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            "Chicago",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        child: Row(
+                          spacing: 5,
+                          children: [
+                            Text("--------"),
+                            Container(
+                              width: 35,
+                              height: 35,
+                              decoration: BoxDecoration(
+                                color: Colors.green,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(Icons.flight_takeoff_outlined),
+                            ),
+                            Text("---------"),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        children: [
+                          Text(
+                            "IDN",
+                            style: TextStyle(
+                              fontSize: 27,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            "Jakarta",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          height: 45,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: Colors.black,
+                            shape: BoxShape.rectangle,
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            "Search Flights",
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Container(
+                        height: 45,
+                        width: 45,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.swap_horiz_sharp, size: 30),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
