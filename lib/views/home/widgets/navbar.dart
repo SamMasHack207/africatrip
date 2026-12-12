@@ -1,3 +1,4 @@
+import 'package:africatrip/views/home/Boarding_screen.dart';
 import 'package:africatrip/views/home/search_flights_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -47,6 +48,13 @@ class _NavbarState extends State<Navbar> {
             MaterialPageRoute(
               builder: (context) => const SearchFlightsScreen(),
             ),
+          );
+        }
+        if (index == 2) {
+          // Deuxième bouton : navigation vers SecondScreen
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const BoardingScreen()),
           );
         } else {
           setState(() {
