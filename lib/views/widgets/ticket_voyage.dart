@@ -1,3 +1,4 @@
+import 'package:africatrip/views/widgets/green_band.dart';
 import 'package:flutter/material.dart';
 import 'ticket_info_item.dart';
 
@@ -9,6 +10,7 @@ class TicketVoyageWidget extends StatelessWidget {
   final String arriveePetit;
   final String heureVoyage;
   final String dateVoyage;
+  bool dep;
   bool coco;
   TicketVoyageWidget({
     super.key,
@@ -18,6 +20,7 @@ class TicketVoyageWidget extends StatelessWidget {
     required this.arriveePetit,
     required this.heureVoyage,
     required this.dateVoyage,
+    this.dep = true,
     this.coco = true,
   });
 
@@ -170,6 +173,29 @@ class TicketVoyageWidget extends StatelessWidget {
                           ),
                         ],
                       ),
+                      if (dep)
+                        const Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'Departure',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              '09:00 AM',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
+
                       const Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -193,34 +219,7 @@ class TicketVoyageWidget extends StatelessWidget {
                 ),
 
                 // Ligne 3 : Bandeau vert du bas (Seats, Terminal, Gate)
-                if (coco)
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 14,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF67B03F),
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(24),
-                        bottomRight: Radius.circular(24),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const TicketInfoItem(
-                          titre: 'Seats',
-                          valeur: '18B, 18C',
-                        ),
-                        Container(width: 1, height: 30, color: Colors.white24),
-                        const TicketInfoItem(titre: 'Terminal', valeur: 'G32'),
-                        Container(width: 1, height: 30, color: Colors.white24),
-                        const TicketInfoItem(titre: 'Gate', valeur: '9'),
-                      ],
-                    ),
-                  ),
+                if (coco) Green_band_widget(),
               ],
             ),
           ),

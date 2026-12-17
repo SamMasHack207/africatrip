@@ -7,12 +7,24 @@ class PassengerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
         children: [
-          Column(children: [Text("Date"), Text(dt)]),
-          Column(children: [Text("Passenger"), Text(passenger)]),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Passenger", style: TextStyle(color: Colors.grey)),
+              Text("Date", style: TextStyle(color: Colors.grey)),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(passenger, style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(dt, style: TextStyle(fontWeight: FontWeight.bold)),
+            ],
+          ),
         ],
       ),
     );
