@@ -29,6 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   easy_date_timeline: ^2.0.9
+  qr_flutter: ^4.1.0
   flutter:
     sdk: flutter
 
